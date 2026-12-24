@@ -7,7 +7,8 @@ namespace RockRubick
     {
         public ConsoleWriter()
         {
-            UpdateManager.CreateIngameUpdate(1000, Cw);
+            var update = UpdateManager.CreateIngameUpdate(1000, Cw);
+            Bootstrapper.MainDeactivate += () => UpdateManager.DestroyIngameUpdate(update);
         }
 
         private void Cw()

@@ -19,7 +19,9 @@ namespace RockRubick
 
         public void Activate()
         {
-            RubickEnabled.ValueChanged += RubickEnabled_ValueChanged;
+            var rubickEnabledItem = RubickEnabled;
+            rubickEnabledItem.ValueChanged += RubickEnabled_ValueChanged;
+            Bootstrapper.MainDeactivate += () => rubickEnabledItem.ValueChanged -= RubickEnabled_ValueChanged;
         }
 
         private void RubickEnabled_ValueChanged(MenuSwitcher switcher, SwitcherChangedEventArgs e)

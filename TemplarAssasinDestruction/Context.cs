@@ -24,7 +24,9 @@ namespace TemplarAssasinDestruction
 
         public void Activate()
         {
-            PluginMenu.PluginStatus.ValueChanged += PluginStatus_ValueChanged;
+            var pluginStatusItem = PluginMenu.PluginStatus;
+            pluginStatusItem.ValueChanged += PluginStatus_ValueChanged;
+            Bootstrapper.MainDeactivate += () => pluginStatusItem.ValueChanged -= PluginStatus_ValueChanged;
         }
 
         private void PluginStatus_ValueChanged(MenuSwitcher switcher, SwitcherChangedEventArgs e)

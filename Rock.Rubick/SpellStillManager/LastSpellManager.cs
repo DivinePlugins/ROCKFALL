@@ -26,7 +26,7 @@ namespace RockRubick
 
         public static void Dispose()
         {
-            UpdateManager.DestroyGameUpdate(InGameUpdate);
+            UpdateManager.DestroyIngameUpdate(InGameUpdate);
             ParticleManager.ParticleAdded -= ParticleSpecific;
         }
 
